@@ -1,0 +1,62 @@
+# include <stdio.h>
+# include <stdlib.h>
+//struct node
+struct node {
+    int data;
+    struct node* left;
+    struct node* right;
+};
+
+// create node 
+struct node* createnode( int data){
+    struct node* temp= (struct node*)malloc(sizeof(struct node));
+    temp->data=data;
+    temp->left=NULL;
+    temp->right=NULL;
+    return temp;
+}
+
+//Inorder 
+struct node* inorder( struct node* root){
+    if(root== NULL){
+        return root;
+    }
+    inorder(root->left);
+    printf(" %d",root->data);
+    inorder(root->right);
+}
+//preorder
+struct node* preorder(struct node* root){
+    if(root==NULL){
+        return root;
+    }
+    printf(" %d",root->data);
+    preorder(root->left);
+    preorder(root->right);
+}
+//post order
+struct node* postorder(struct node* root){
+    if(root==NULL){
+        return root;
+    }
+    postorder(root->left);
+    postorder(root->right);
+    printf(" %d", root->data);
+}
+
+int main(){
+    struct node* root=(struct node*)malloc(sizeof(struct node));
+    root=createnode(15);
+    root->left=createnode(10);
+    root->right=createnode(17);
+    root->left->left=createnode(8);
+    root->left->right=createnode(12);
+    root->right->left=createnode(16);
+    root->right->right=createnode(20);
+    inorder(root);
+    printf("\n");
+    preorder(root);
+    printf("\n");
+    postorder(root);
+    return 0;
+}
